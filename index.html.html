@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium resources for all healthcare professionals - doctors, nurses, dentists, pharmacists. Online courses, clinical guides, and professional development tools.">
+    <meta name="keywords" content="healthcare, medical education, doctors, nurses, dentists, pharmacists, clinical courses, medical resources, CME, CPD">
+    <meta name="author" content="MedPro Academy">
+    
+    <title>MedPro Academy - Resources for All Healthcare Professionals</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Medical Professional Color Palette */
+            --primary: #0A4D68;
+            --primary-light: #088395;
+            --accent: #05BFDB;
+            --accent-warm: #00FFCA;
+            --dark: #1A1A2E;
+            --dark-soft: #16213E;
+            --light: #F0F8FF;
+            --cream: #FAFBFF;
+            --white: #FFFFFF;
+            --border: #E8F1F5;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            
+            /* Typography */
+            --font-display: 'Merriweather', serif;
+            --font-body: 'Outfit', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Effects */
+            --shadow-sm: 0 2px 8px rgba(10, 77, 104, 0.08);
+            --shadow-md: 0 4px 16px rgba(10, 77, 104, 0.12);
+            --shadow-lg: 0 8px 32px rgba(10, 77, 104, 0.16);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 2px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .nav.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo .icon {
+            font-size: 2.5rem;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-xl) 2rem;
+            background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.08;
+            z-index: 0;
+            animation: float 25s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, -50px) rotate(180deg); }
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4.8rem;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.35rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+        
+        .specialties {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        
+        .specialty-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .specialty-tag:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.1rem 2.8rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            font-family: var(--font-body);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: var(--white);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 600px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        /* Professions Section */
+        .professions {
+            padding: var(--spacing-xl) 2rem;
+            background: var(--white);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .profession-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .profession-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            background: var(--white);
+        }
+        
+        .profession-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .profession-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .profession-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profession-count {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: var(--spacing-xl) 2rem;
+            background: var(--light);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 2px solid var(--border);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .product-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="2" fill="white" opacity="0.1"/><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/><circle cx="90" cy="10" r="2" fill="white" opacity="0.1"/><circle cx="30" cy="90" r="2" fill="white" opacity="0.1"/></svg>');
+            background-size: 40px 40px;
+        }
+        
+        .product-icon {
+            font-size: 5.5rem;
+            opacity: 0.95;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-warm);
+            color: var(--dark);
+            padding: 0.5rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .product-content {
+            padding: 2.5rem;
+        }
+        
+        .product-category {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .product-title {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .product-features li {
+            padding: 0.6rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+        
+        .product-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .product-target {
+            background: var(--light);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-target strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.8rem;
+            border-top: 2px solid var(--border);
+        }
+        
+        .product-price {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        
+        .product-price small {
+            font-size: 1.1rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+        
+        .btn-buy {
+            padding: 1rem 2.2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Blog Section */
+        .blog {
+            padding: var(--spacing-xl) 2rem;
+            background: var(--white);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+        
+        .blog-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 2px solid transparent;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+        
+        .blog-image {
+            height: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .blog-date {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .blog-content {
+            padding: 2.5rem;
+        }
+        
+        .blog-category {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .blog-title {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+        
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+        }
+        
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 500;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: var(--spacing-xl) 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+        
+        .newsletter-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .newsletter p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 1.3rem 1.8rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+        
+        .newsletter-form button {
+            padding: 1.3rem 3rem;
+            background: var(--accent-warm);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-soft);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-warm);
+        }
+        
+        .footer-about p {
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.8rem;
+            color: var(--accent-warm);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--accent-warm);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.7;
+        }
+        
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-header {
+            padding: 2.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--dark);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: var(--dark);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.1rem 1.3rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(10, 77, 104, 0.1);
+        }
+        
+        .order-summary {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+        }
+        
+        .order-summary h3 {
+            font-family: var(--font-display);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        /* AdSense Placeholder */
+        .ad-space {
+            background: var(--light);
+            border: 3px dashed var(--border);
+            padding: 3.5rem;
+            text-align: center;
+            margin: 3rem auto;
+            border-radius: 16px;
+            max-width: 1200px;
+        }
+        
+        .ad-space p {
+            color: #999;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                order: -1;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .professions-grid,
+            .products-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="icon">🏥</span>
+                MedPro<span>Academy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#professions">Specialties</a></li>
+                <li><a href="#products">Courses</a></li>
+                <li><a href="#blog">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">
+                    ⭐ Trusted by 50,000+ Healthcare Professionals Worldwide
+                </span>
+                <h1>
+                    Excellence in <span class="highlight">Healthcare Education</span> for Every Professional
+                </h1>
+                <p class="subtitle">
+                    Comprehensive training, clinical resources, and professional development 
+                    for doctors, nurses, dentists, pharmacists, and all allied health professionals.
+                </p>
+                
+                <div class="specialties">
+                    <span class="specialty-tag">👨‍⚕️ Physicians</span>
+                    <span class="specialty-tag">👩‍⚕️ Nurses</span>
+                    <span class="specialty-tag">🦷 Dentists</span>
+                    <span class="specialty-tag">💊 Pharmacists</span>
+                    <span class="specialty-tag">🧘 Therapists</span>
+                    <span class="specialty-tag">🔬 Lab Scientists</span>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Explore Courses</a>
+                    <a href="#blog" class="btn btn-secondary">Free Resources</a>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Professionals Trained</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Expert Courses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professions Section -->
+    <section class="professions" id="professions">
+        <div class="section-header">
+            <span class="section-tag">For All Healthcare Professions</span>
+            <h2 class="section-title">Specialized Training for Your Field</h2>
+            <p class="section-subtitle">
+                Tailored educational content designed specifically for each healthcare profession, 
+                from clinical skills to professional development.
+            </p>
+        </div>
+
+        <div class="professions-grid">
+            <div class="profession-card">
+                <span class="profession-icon">👨‍⚕️</span>
+                <h3 class="profession-title">Physicians & Surgeons</h3>
+                <p class="profession-description">
+                    Advanced clinical courses, CME credits, diagnostic updates, 
+                    surgical techniques, and evidence-based medicine.
+                </p>
+                <span class="profession-count">80+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">👩‍⚕️</span>
+                <h3 class="profession-title">Nurses & Midwives</h3>
+                <p class="profession-description">
+                    Patient care protocols, nursing procedures, critical care, 
+                    maternal health, and CPD certifications.
+                </p>
+                <span class="profession-count">65+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">🦷</span>
+                <h3 class="profession-title">Dentists & Hygienists</h3>
+                <p class="profession-description">
+                    Dental procedures, oral surgery, cosmetic dentistry, 
+                    practice management, and patient communication.
+                </p>
+                <span class="profession-count">45+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">💊</span>
+                <h3 class="profession-title">Pharmacists</h3>
+                <p class="profession-description">
+                    Clinical pharmacy, drug interactions, medication therapy,
+                    pharmaceutical care, and AI in pharmacy.
+                </p>
+                <span class="profession-count">50+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">🧘</span>
+                <h3 class="profession-title">Physical Therapists</h3>
+                <p class="profession-description">
+                    Rehabilitation techniques, sports therapy, pain management,
+                    manual therapy, and treatment protocols.
+                </p>
+                <span class="profession-count">40+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">🔬</span>
+                <h3 class="profession-title">Medical Lab Scientists</h3>
+                <p class="profession-description">
+                    Diagnostic testing, lab procedures, quality control,
+                    hematology, microbiology, and clinical chemistry.
+                </p>
+                <span class="profession-count">35+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">🩺</span>
+                <h3 class="profession-title">Paramedics & EMTs</h3>
+                <p class="profession-description">
+                    Emergency care, trauma management, pre-hospital care,
+                    advanced life support, and rescue techniques.
+                </p>
+                <span class="profession-count">30+ Courses Available</span>
+            </div>
+
+            <div class="profession-card">
+                <span class="profession-icon">👓</span>
+                <h3 class="profession-title">Optometrists</h3>
+                <p class="profession-description">
+                    Vision care, eye examinations, optical dispensing,
+                    contact lenses, and ocular disease management.
+                </p>
+                <span class="profession-count">25+ Courses Available</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <span class="section-tag">Premium Learning</span>
+            <h2 class="section-title">Professional Development Courses</h2>
+            <p class="section-subtitle">
+                Expert-led courses designed to advance your clinical skills, 
+                earn CME/CPD credits, and excel in your healthcare career.
+            </p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">🤖</span>
+                    <span class="product-badge">Most Popular</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Digital Health</span>
+                    <h3 class="product-title">AI in Healthcare: Complete Masterclass</h3>
+                    <p class="product-description">
+                        Master artificial intelligence applications across all healthcare fields. 
+                        Learn AI tools for diagnosis, treatment planning, and clinical workflows.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        All healthcare professionals wanting to integrate AI into practice
+                    </div>
+                    <ul class="product-features">
+                        <li>80+ Video Lessons (12 hours)</li>
+                        <li>20+ AI Tools Hands-on Training</li>
+                        <li>CME/CPD Credits Included</li>
+                        <li>Certificate of Completion</li>
+                        <li>Lifetime Access + Updates</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $249 <small>$499</small>
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('AI in Healthcare Masterclass', 249)">
+                            Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">🩺</span>
+                    <span class="product-badge">Best Value</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Clinical Skills</span>
+                    <h3 class="product-title">Advanced Clinical Assessment Bundle</h3>
+                    <p class="product-description">
+                        Comprehensive training on physical examination, diagnostic reasoning, 
+                        differential diagnosis, and clinical decision-making.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        Physicians, Nurses, Physician Assistants, Medical Students
+                    </div>
+                    <ul class="product-features">
+                        <li>100+ Clinical Case Studies</li>
+                        <li>Video Demonstrations</li>
+                        <li>Assessment Tools & Checklists</li>
+                        <li>30 CME Credits</li>
+                        <li>Interactive Quizzes</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $199
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('Advanced Clinical Assessment Bundle', 199)">
+                            Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">💉</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Emergency Medicine</span>
+                    <h3 class="product-title">ACLS & Emergency Care Certification</h3>
+                    <p class="product-description">
+                        Advanced Cardiac Life Support, trauma management, critical care protocols, 
+                        and emergency procedures for all healthcare providers.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        Nurses, Paramedics, Physicians, Emergency Department Staff
+                    </div>
+                    <ul class="product-features">
+                        <li>ACLS Certification Prep</li>
+                        <li>Simulation-Based Learning</li>
+                        <li>Algorithm Training</li>
+                        <li>2-Year Certification Valid</li>
+                        <li>Instructor Support</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $179
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('ACLS & Emergency Care Certification', 179)">
+                            Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">📚</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">eBook Library</span>
+                    <h3 class="product-title">Clinical Guidelines Complete Collection</h3>
+                    <p class="product-description">
+                        500+ evidence-based clinical guidelines, treatment protocols, 
+                        drug references, and quick decision tools for all specialties.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        All Healthcare Professionals (Doctors, Nurses, Pharmacists)
+                    </div>
+                    <ul class="product-features">
+                        <li>500+ Clinical Protocols</li>
+                        <li>Searchable PDF Format</li>
+                        <li>Drug Interaction Database</li>
+                        <li>Monthly Updates</li>
+                        <li>Mobile App Access</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $49 <small>$99</small>
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('Clinical Guidelines Complete Collection', 49)">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">🧠</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Professional Development</span>
+                    <h3 class="product-title">Healthcare Leadership & Management</h3>
+                    <p class="product-description">
+                        Essential leadership skills, team management, healthcare administration, 
+                        conflict resolution, and career advancement strategies.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        Senior Nurses, Department Heads, Practice Managers, Administrators
+                    </div>
+                    <ul class="product-features">
+                        <li>Leadership Training Modules</li>
+                        <li>Management Case Studies</li>
+                        <li>Communication Workshops</li>
+                        <li>15 CPD Credits</li>
+                        <li>Mentorship Sessions</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $149
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('Healthcare Leadership & Management', 149)">
+                            Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-icon">🎯</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Specialty Training</span>
+                    <h3 class="product-title">Pediatric Care Essentials</h3>
+                    <p class="product-description">
+                        Comprehensive pediatric assessment, common childhood illnesses, 
+                        vaccination protocols, and child development monitoring.
+                    </p>
+                    <div class="product-target">
+                        <strong>Perfect For:</strong>
+                        Pediatricians, Family Physicians, Nurses, Medical Officers
+                    </div>
+                    <ul class="product-features">
+                        <li>50+ Pediatric Conditions</li>
+                        <li>Growth Charts & Tools</li>
+                        <li>Vaccine Schedules</li>
+                        <li>Parent Counseling Scripts</li>
+                        <li>20 CME Credits</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            $129
+                        </div>
+                        <button class="btn-buy" onclick="openOrderModal('Pediatric Care Essentials', 129)">
+                            Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSense Placeholder -->
+    <div class="ad-space">
+        <p style="font-size: 1.1rem; font-weight: 600; color: #666; margin-bottom: 0.5rem;">
+            📢 Advertisement Space
+        </p>
+        <p>Google AdSense will display here after approval</p>
+    </div>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="section-header">
+            <span class="section-tag">Knowledge Hub</span>
+            <h2 class="section-title">Latest Healthcare Insights</h2>
+            <p class="section-subtitle">
+                Evidence-based articles, clinical updates, professional tips, 
+                and healthcare news for all medical professionals.
+            </p>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Blog Post 1 -->
+            <a href="blog/ai-revolutionizing-healthcare.html" class="blog-card">
+                <div class="blog-image">
+                    <div class="blog-date">Feb 10, 2026</div>
+                    <img src="data:image/svg+xml,%3Csvg width='400' height='260' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='260' fill='%23088395'/%3E%3Ctext x='50%25' y='50%25' font-size='50' text-anchor='middle' dy='.3em' fill='white' font-family='Arial'%3E🤖 AI%3C/text%3E%3C/svg%3E" alt="AI in Healthcare">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Digital Health</span>
+                    <h3 class="blog-title">
+                        How AI is Revolutionizing Healthcare Across All Specialties
+                    </h3>
+                    <p class="blog-excerpt">
+                        Discover how artificial intelligence is transforming diagnosis, treatment planning, 
+                        and patient care in medicine, nursing, dentistry, and allied health professions.
+                    </p>
+                    <div class="blog-meta">
+                        <span class="blog-author">
+                            👤 Dr. Sarah Johnson
+                        </span>
+                        <span>⏱ 12 min read</span>
+                        <span>💬 45 comments</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Post 2 -->
+            <a href="blog/evidence-based-practice.html" class="blog-card">
+                <div class="blog-image">
+                    <div class="blog-date">Feb 9, 2026</div>
+                    <img src="data:image/svg+xml,%3Csvg width='400' height='260' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='260' fill='%230A4D68'/%3E%3Ctext x='50%25' y='50%25' font-size='50' text-anchor='middle' dy='.3em' fill='white' font-family='Arial'%3E📊 EBP%3C/text%3E%3C/svg%3E" alt="Evidence-Based Practice">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Clinical Practice</span>
+                    <h3 class="blog-title">
+                        Evidence-Based Practice: A Guide for All Healthcare Professionals
+                    </h3>
+                    <p class="blog-excerpt">
+                        Learn how to integrate the best research evidence with clinical expertise 
+                        and patient values to improve healthcare outcomes in your practice.
+                    </p>
+                    <div class="blog-meta">
+                        <span class="blog-author">
+                            👤 Prof. Michael Chen
+                        </span>
+                        <span>⏱ 15 min read</span>
+                        <span>💬 62 comments</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Post 3 -->
+            <a href="blog/interprofessional-collaboration.html" class="blog-card">
+                <div class="blog-image">
+                    <div class="blog-date">Feb 8, 2026</div>
+                    <img src="data:image/svg+xml,%3Csvg width='400' height='260' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='260' fill='%2305BFDB'/%3E%3Ctext x='50%25' y='50%25' font-size='50' text-anchor='middle' dy='.3em' fill='white' font-family='Arial'%3E🤝 Team%3C/text%3E%3C/svg%3E" alt="Teamwork">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">Professional Development</span>
+                    <h3 class="blog-title">
+                        Interprofessional Collaboration: Keys to Effective Healthcare Teams
+                    </h3>
+                    <p class="blog-excerpt">
+                        Essential strategies for doctors, nurses, pharmacists, and allied health 
+                        professionals to work together for optimal patient care.
+                    </p>
+                    <div class="blog-meta">
+                        <span class="blog-author">
+                            👤 Dr. Aisha Rahman
+                        </span>
+                        <span>⏱ 10 min read</span>
+                        <span>💬 38 comments</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- More AdSense Space -->
+        <div class="ad-space" style="margin-top: 4rem;">
+            <p style="font-size: 1.1rem; font-weight: 600; color: #666; margin-bottom: 0.5rem;">
+                📢 Advertisement Space
+            </p>
+            <p>Google AdSense will display here after approval</p>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Join 50,000+ Healthcare Professionals</h2>
+            <p>
+                Get weekly clinical updates, exclusive course discounts, CME opportunities, 
+                and the latest healthcare innovations delivered to your inbox.
+            </p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your professional email" required>
+                <button type="submit">Subscribe Free</button>
+            </form>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem; opacity: 0.8;">
+                ✓ No spam, ever. Unsubscribe anytime. Privacy guaranteed.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>MedPro<span style="color: #00FFCA;">Academy</span></h3>
+                <p>
+                    Empowering healthcare professionals worldwide with cutting-edge education, 
+                    clinical resources, and professional development tools. Excellence in healthcare 
+                    education for every medical discipline.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="YouTube">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Professionals</h4>
+                <ul>
+                    <li><a href="#products">All Courses</a></li>
+                    <li><a href="#">CME/CPD Credits</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Free Resources</a></li>
+                    <li><a href="#">Career Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#blog">Blog & Articles</a></li>
+                    <li><a href="#">Clinical Guidelines</a></li>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Webinars</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Affiliate Program</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MedPro Academy. All rights reserved. Accredited Healthcare Education Provider.</p>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Enrollment</h2>
+                <button class="close-modal" onclick="closeOrderModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-item">
+                        <span id="orderProductName">Course Name</span>
+                        <span id="orderProductPrice">$0</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span id="orderTotal">$0</span>
+                    </div>
+                </div>
+
+                <form onsubmit="processOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required placeholder="Dr. John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Professional Email *</label>
+                        <input type="email" required placeholder="doctor@hospital.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required placeholder="+1 XXX XXX XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Profession *</label>
+                        <select required>
+                            <option value="">Select Your Profession</option>
+                            <option value="Physician">Physician / Doctor</option>
+                            <option value="Nurse">Nurse / Midwife</option>
+                            <option value="Dentist">Dentist</option>
+                            <option value="Pharmacist">Pharmacist</option>
+                            <option value="Therapist">Physical Therapist</option>
+                            <option value="Paramedic">Paramedic / EMT</option>
+                            <option value="LabScientist">Medical Lab Scientist</option>
+                            <option value="Other">Other Healthcare Professional</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Country *</label>
+                        <select required>
+                            <option value="">Select Country</option>
+                            <option value="SA">Saudi Arabia</option>
+                            <option value="UAE">United Arab Emirates</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="PK">Pakistan</option>
+                            <option value="IN">India</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <select required>
+                            <option value="">Select Payment Method</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="insurance">Health Insurance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Requirements (Optional)</label>
+                        <textarea rows="3" placeholder="CME certificate needed, group enrollment, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 1.2rem;">
+                        Complete Enrollment - Secure Checkout
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 2rem; color: #999; font-size: 0.9rem;">
+                    🔒 256-bit SSL Encryption. Your information is completely secure.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Order Modal Functions
+        function openOrderModal(productName, price) {
+            document.getElementById('orderProductName').textContent = productName;
+            document.getElementById('orderProductPrice').textContent = '$' + price;
+            document.getElementById('orderTotal').textContent = '$' + price;
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('orderModal').addEventListener('click', (e) => {
+            if (e.target.id === 'orderModal') {
+                closeOrderModal();
+            }
+        });
+
+        // Process Order
+        function processOrder(e) {
+            e.preventDefault();
+            
+            alert('🎉 Enrollment Successful!\n\n' +
+                  'Thank you for enrolling in our course.\n\n' +
+                  'You will receive:\n' +
+                  '✓ Confirmation email with course access\n' +
+                  '✓ Payment receipt\n' +
+                  '✓ Course materials within 24 hours\n\n' +
+                  'Welcome to MedPro Academy!');
+            
+            closeOrderModal();
+            e.target.reset();
+        }
+
+        // Newsletter Subscription
+        function subscribeNewsletter(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            
+            alert('✅ Successfully Subscribed!\n\n' +
+                  'Welcome to the MedPro Academy community.\n\n' +
+                  'You will receive:\n' +
+                  '📧 Weekly clinical updates\n' +
+                  '🎓 Exclusive course discounts\n' +
+                  '📚 Free resources & CME opportunities\n\n' +
+                  'Check your email: ' + email);
+            
+            e.target.reset();
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
